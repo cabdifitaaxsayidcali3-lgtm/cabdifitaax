@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        padding: 0%;
+        margin: 0;
+    }
+    a{
+        text-decoration: none;
+        padding: 10px;
+        color: blue;
+        text-decoration: underline;
+        background-color: rgb(35, 127, 248);
+        width: 200px;
+       
+        
+        
+    }
+    
+    #links{
+        margin-left: 550px;
+        padding-top: 15px;
+    }
+
+    #divv{
+         margin-left: 380px;
+        margin-top: 25px;
+    }
+    ul{
+        background-color:rgb(142, 196, 250);
+        width: 244px;
+        margin-top: 15px;
+        margin-left: 15px;
+        color:black;
+    }
+</style>
+<body>
+   <header style="background-color: rgb(176, 176, 255); width: 100%; height: 200px;">
+
+   </header>
+   <div id="links">
+       <a href="index.html">List</a>
+   <a href="table.html">Table</a>
+   </div>
+   <div id="divv">
+
+<input id="id" placeholder="ID" type="number">
+<input id="name" placeholder="Name">
+<input id="tell" placeholder="Tell">
+<button onclick="addRow()">Add</button>
+    </div>
+    <table border="1" id="myTable" style="width: 100%;">
+  <tr>
+   <th>ID</th>
+    <th>Name</th>
+   <th>Tell</th>
+</tr>
+</table>
+
+
+   <script>
+   function addRow() {
+ let id = document.getElementById("id").value;
+let name = document.getElementById("name").value;
+let tell = document.getElementById("tell").value;
+
+
+ if(!id || !name || !tell ) {
+ alert("Please fill all fields!");
+ return;
+ }
+
+let table = document.getElementById("myTable");
+
+ //  soogali new row waaye  
+ table.innerHTML += "<tr><td>" + id + "</td><td>" + name + "</td><td>" + tell + "</td><td>";
+
+//  tirid inputs waaye
+ document.getElementById("id").value = "";
+ document.getElementById("name").value = "";
+ document.getElementById("tell").value = "";
+}
+
+   </script>
+    
+</body>
+</html>
